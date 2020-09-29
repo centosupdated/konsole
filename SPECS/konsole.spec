@@ -1,7 +1,7 @@
 Name:    konsole
 Summary: KDE Terminal emulator
 Version: 4.10.5
-Release: 4%{?dist}
+Release: 5%{?dist}
 
 # sources: MIT and LGPLv2 and LGPLv2+ and GPLv2+
 License: GPLv2 and GFDL
@@ -15,6 +15,7 @@ URL:     http://konsole.kde.org/
 Source0: ftp://ftp.kde.org/pub/kde/%{stable}/%{version}/src/%{name}-%{version}.tar.xz
 
 Patch1:  konsole-avoid-repeated-calls-to-redusername-method.patch
+Patch2:  konsole-avoid-pasting-control-characters.patch
 
 BuildRequires: desktop-file-utils
 BuildRequires: kdelibs4-devel >= %{version}
@@ -42,6 +43,7 @@ Requires: kdelibs4%{?_isa}%{?_kde4_version: >= %{_kde4_version}}
 %setup -q
 
 %patch1 -p1 -b .avoid-repeated-calls-to-redusername-method
+%patch2 -p1 -b .avoid-pasting-control-characters
 
 %build
 mkdir -p %{_target_platform}
@@ -83,6 +85,10 @@ desktop-file-validate %{buildroot}%{_kde4_datadir}/applications/kde4/konsole.des
 
 
 %changelog
+* Thu Feb 20 2020 Jan Grulich <jgrulich@redhat.com> - 4.10.5-5
+- Avoid pasting control characters
+  Resolves: bz#1557758
+
 * Thu Mar 24 2016 Jan Grulich <jgrulich@redhat.com> - 4.10.5-4
 - Avoid repeated calls to readUserName() method
   Resolves: bz#1283800
